@@ -1,5 +1,200 @@
 [
   {
+    "id": "workers-fetch-redirect-error-20261128",
+    "publishedAt": "2026-11-28",
+    "titleJa": "Workersのfetchでリダイレクトをエラーにできるように",
+    "summaryJa": "fetch()とRequestで redirect: \"error\" が使えるようになり、WHATWG Fetch標準の3モードがそろった。リダイレクト応答を受けると接続先へ進まずTypeErrorで拒否され、304のような非リダイレクトの3xxは通常通り処理される。資格情報を送るAPI呼び出しで、想定外の転送に秘密情報を渡さない使い方が想定されている。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "ai-search-search-for-agents-20261125",
+    "publishedAt": "2026-11-25",
+    "titleJa": "AI Searchにエージェント向け検索を自動で用意する機能",
+    "summaryJa": "Search for Agentsを有効にすると、ドメインのコンテンツを索引化したAI Searchが自動で作られ、サイト上に検索エンドポイントが公開される。エージェントはキーワードや自然文で問い合わせでき、AI生成の回答ではなくMarkdownの検索結果を受け取る。全プランで利用でき、利用量にはAI Searchの料金と上限が適用される。",
+    "serviceIds": [
+      "ai-search"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "pipelines-sink-credentials-update-20261125",
+    "publishedAt": "2026-11-25",
+    "titleJa": "Basin Pipelinesのシンク資格情報を差し替え可能に",
+    "summaryJa": "Basin Pipelinesで、シンクを作り直さずに保存先の資格情報を更新できるようになった。失効したトークンを差し替えればよく、更新に失敗したパイプラインは自動で再起動する。ダッシュボードとAPIのどちらからでも実行でき、Basin Pipelinesの編集権限を持つトークンが必要。",
+    "serviceIds": [
+      "pipelines",
+      "basin"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-25-update-sink-credentials-and-pipelines/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "d1-insights-index-recommendations-20261125",
+    "publishedAt": "2026-11-25",
+    "titleJa": "D1 Insightsがインデックス候補を提案",
+    "summaryJa": "D1 Insightsが、高速化が見込めるクエリと利用状況の指標を添えて、作成すべきインデックスを提案するようになった。提案には実行文も含まれ、ダッシュボードのMetricsタブで確認できる。提案の有効化はダッシュボード、CLI、APIから切り替えられる。",
+    "serviceIds": [
+      "d1"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-25-d1-index-recommendations/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "images-workers-url-transformations-20261125",
+    "publishedAt": "2026-11-25",
+    "titleJa": "Workers上でImagesのURL変換が直接使えるように",
+    "summaryJa": "ImagesのURL形式の最適化パラメーターを、workers.devのサブドメインでも使えるようになった。Worker単位の設定で有効化でき、ローカル開発でも動作する。カスタムドメイン接続時はゾーン側の設定より優先される。これまでは接続済みカスタムドメイン経由でしか使えなかった。",
+    "serviceIds": [
+      "images",
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-25-worker-scoped-url-transformations/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "workers-for-platforms-dispatch-namespace-naming-20261125",
+    "publishedAt": "2026-11-25",
+    "titleJa": "ディスパッチ名前空間の名前にWorkerと同じ規則",
+    "summaryJa": "新規のディスパッチ名前空間名は、小文字の英数字とアンダースコア、ハイフンのみ、先頭は英数字かアンダースコア、256文字以内という規則に従う必要になった。違反する作成リクエストはエラーコード100120で拒否される。既存の名前空間には影響しない。",
+    "serviceIds": [
+      "workers-for-platforms"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-25-dispatch-namespace-naming-rules/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "cache-range-requests-accept-encoding-20261124",
+    "publishedAt": "2026-11-24",
+    "titleJa": "レンジリクエストがクライアントの対応エンコーディングを尊重",
+    "summaryJa": "キャッシュ済みファイルのバイトレンジは符号化された内容の範囲として扱われ、クライアントがそのエンコーディングを受け入れる場合だけ部分応答が返るようになった。受け入れない場合は範囲指定を無視して全体を200で返す。キャッシュを経由しない場合も、クライアント自身のAccept-Encodingがオリジンへ転送される。",
+    "serviceIds": [
+      "cdn-cache"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-range-requests-content-encoding/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "email-service-sending-workers-free-20261124",
+    "publishedAt": "2026-11-24",
+    "titleJa": "Email Serviceの送信がWorkers Freeプランでも利用可能に",
+    "summaryJa": "Email SendingがWorkers Freeプランでも使えるようになり、アカウントで確認済みの宛先へ無料で送信できる。開発やテストでの利用を想定したもので、任意の宛先へ送るにはWorkers Paidプランが必要。確認済み宛先への送信は月間枠や1日の上限に数えられない。",
+    "serviceIds": [
+      "email-service"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-email-sending-workers-free/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "images-polish-avif-20261124",
+    "publishedAt": "2026-11-24",
+    "titleJa": "PolishがJPEGとPNGのAVIF変換に対応",
+    "summaryJa": "PolishがJPEGとPNGからAVIF版を作れるようになり、既存のWebP変換と併用できる。ブラウザがAVIFに対応し、変換後の方が小さくなる場合に配信され、両形式に対応する場合はAVIFが優先される。対応しないブラウザにはWebPか最適化済みの元形式が返る。",
+    "serviceIds": [
+      "images"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-avif-in-polish/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "waf-ai-security-prompt-logging-20261124",
+    "publishedAt": "2026-11-24",
+    "titleJa": "AI Security for Appsのプロンプト記録手順がペイロード記録へ移行",
+    "summaryJa": "AI Security for Appsのプロンプト内容を記録するには、ペイロード記録と、プロンプト用フィールドを参照するWAFカスタムルールを組み合わせる方式になった。プロンプトが抽出できない場合はリクエスト本文全体が記録される。従来のログモード用ルールセットを使う手順は置き換えられた。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-ai-security-prompt-logging/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "waf-emergency-release-20261124",
+    "publishedAt": "2026-11-24",
+    "titleJa": "WAF緊急リリース（2026-11-24）でFree向け検知2件を追加",
+    "summaryJa": "Cloudflare Free Rulesetに新しい検知が2件追加され、いずれもBlockが適用される。対象は埋め込みアプリケーションリクエストの異常と、認証バイパスに関する汎用ルール。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-emergency-waf-release/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "images-metadata-preservation-20261123",
+    "publishedAt": "2026-11-23",
+    "titleJa": "Imagesで保持できるメタデータがEXIF・XMP・IPTC-IIMへ拡大",
+    "summaryJa": "ImagesのmetadataパラメーターでXMPの保持が可能になり、EXIFを保持できる形式の組み合わせも広がった。JPEGからは一部のIPTC-IIM情報も保持でき、対応形式へ変換する際はXMPへ移される。保持できる種類は入力と出力の形式の組み合わせで異なる。",
+    "serviceIds": [
+      "images"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-23-expanded-metadata-preservation/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "k2-metrics-dashboard-graphql-20261123",
+    "publishedAt": "2026-11-23",
+    "titleJa": "K2の指標をダッシュボードとGraphQLで確認可能に",
+    "summaryJa": "K2ストリームの生成・消費速度、保存量、サブスクリプションの遅れをダッシュボードで確認できるようになった。同じ指標はGraphQL Analytics APIのベータ版データセット4種でも取得できる。遅れの全体像を掴むには保持期間全体を範囲に含める必要がある。",
+    "serviceIds": [
+      "k2"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-23-k2-metrics/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "workers-for-platforms-namespace-scoped-roles-20261123",
+    "publishedAt": "2026-11-23",
+    "titleJa": "ディスパッチ名前空間ごとにWorkersへの権限を付与可能に",
+    "summaryJa": "特定のディスパッチ名前空間内のWorkersだけを対象に、メンバーやグループ、APIトークンへ権限を割り当てられるようになった。閲覧のみから管理まで4段階のロールがあり、名前空間単位で編集や削除の可否を分けられる。ステージング用トークンに本番への権限を与えずに済む。",
+    "serviceIds": [
+      "workers-for-platforms"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-23-namespace-scoped-roles/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "workers-durable-objects-previews-profiling-20261123",
+    "publishedAt": "2026-11-23",
+    "titleJa": "Worker PreviewsでCPUとヒープのプロファイルを取得可能に",
+    "summaryJa": "Worker Previewsのデプロイに対してCPUとヒープのプロファイルを取得できるようになった。マージ前にプレビューへ負荷をかけ、関数ごとのCPU時間やメモリ使用を確認できる。各デプロイに固有のIDがあるため、プロファイルと版を対応付けられる。",
+    "serviceIds": [
+      "workers",
+      "durable-objects"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-23-previews-profiling/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "dns-foundation-dns-boolean-removed-20261123",
+    "publishedAt": "2026-11-23",
+    "titleJa": "DNS設定APIから廃止済みの項目を削除",
+    "summaryJa": "DNS設定のエンドポイントが、廃止済みのfoundation_dns真偽値を返したり受け付けたりしなくなった。高度なネームサーバーはnameserversのtypeで指定する形に統一され、この項目を含むPATCHは拒否される。展開は7日間かけて行われ、契約や有効状態そのものは変わらない。",
+    "serviceIds": [
+      "dns"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-23-remove-foundation-dns-boolean/",
+    "verifiedAt": "2026-11-30"
+  },
+  {
     "id": "agents-pi-16-tools-wait-20261120",
     "publishedAt": "2026-11-20",
     "titleJa": "Agents SDKがPi 1.6に対応し、待機できるツールを追加",
