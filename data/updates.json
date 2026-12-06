@@ -1,5 +1,284 @@
 [
   {
+    "id": "ai-gateway-policies-20261204",
+    "publishedAt": "2026-12-04",
+    "titleJa": "AI Gatewayにポリシーを導入し、利用者ごとの制御が可能に",
+    "summaryJa": "ポリシーで、Accessで確認した利用者やグループごとに使えるモデルやプロバイダーを許可・拒否でき、共有や個人単位の支出上限も設定できる。上限はUTC基準で時間・日・週・月ごとにリセットされ、ダッシュボードで事前に試すこともできる。従来の支出制限は非推奨となり、既存ルールは当面動作する。",
+    "serviceIds": [
+      "ai-gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-04-policies/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "browser-run-kitesurf-updates-20261204",
+    "publishedAt": "2026-12-04",
+    "titleJa": "Browser Runの実験的エンジンKitesurfがWeb標準対応を拡充",
+    "summaryJa": "実験的なブラウザエンジンKitesurfでWebMCPが最新仕様に追随し、カスタム要素の扱いやCSSフィルタ等の描画が改善した。メモリ使用量も下がり、ダークモード適用やPlaywrightのログイン状態の再利用、検索可能なPDF出力などに対応した。",
+    "serviceIds": [
+      "browser-run"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "k2-consume-latency-20261204",
+    "publishedAt": "2026-12-04",
+    "titleJa": "K2のConsumeが高速化し、遅延が大幅に低下",
+    "summaryJa": "レコードを返すConsumeの中央値遅延が1.19秒から0.63秒へ下がり、各パーセンタイルで41〜49%改善した。未読が多いサブスクリプションでは中央値が約71%下がり、1時間あたりに処理できるバッチも増えた。利用者側の変更は不要で、既存のConsume APIに適用される。",
+    "serviceIds": [
+      "k2"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-04-consume-latency/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "basin-catalog-object-rbac-20261203",
+    "publishedAt": "2026-12-03",
+    "titleJa": "Basin Catalogでオブジェクト単位の権限設定が可能に",
+    "summaryJa": "カタログ、名前空間、テーブル、ビューごとに権限を絞れるようになった。アカウント全体への付与ではなく、読み取りや編集のロールを対象オブジェクトに限って割り当てられる。テーブルデータ自体の読み書きには、保存先バケットへのR2権限が別途必要。",
+    "serviceIds": [
+      "basin"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-03-basin-catalog-object-rbac/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "basin-sql-json-documents-20261203",
+    "publishedAt": "2026-12-03",
+    "titleJa": "Basin SQLのJSON関数が16 MiBまでの文書に対応",
+    "summaryJa": "JSON関数が扱える文書の上限が2,000バイトから16 MiBへ上がった。Icebergテーブルに文字列として保存した大きなイベントやログも、分割や前処理なしにそのまま問い合わせられる。対象はJSONのスカラー関数など関数全般に及ぶ。",
+    "serviceIds": [
+      "basin"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-03-json-document-size-limit-increase/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "stream-queues-event-subscriptions-20261203",
+    "publishedAt": "2026-12-03",
+    "titleJa": "StreamのイベントをQueuesで購読可能に",
+    "summaryJa": "StreamのイベントをQueuesの購読で受け取り、WorkerやHTTPプル型の利用者で処理できるようになった。動画の準備完了、ライブ入力の接続、字幕やダウンロードの進捗など14種類から必要なイベントを選べる。キューごとに購読を作り、種類ごとに振り分け先を変えられる。",
+    "serviceIds": [
+      "stream",
+      "queues"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-03-event-subscriptions/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "cloudflare-tunnel-disconnect-replicas-20261203",
+    "publishedAt": "2026-12-03",
+    "titleJa": "Tunnelのレプリカをダッシュボードから切断可能に",
+    "summaryJa": "これまでAPIが必要だったTunnelレプリカの切断が、ダッシュボードの概要画面から行えるようになった。全レプリカの一括切断と、行ごとの個別切断の両方に対応する。トークンをローテーションする際は接続中のレプリカもあわせて切断でき、漏れたトークンでの再接続を防げる。",
+    "serviceIds": [
+      "cloudflare-tunnel"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-03-disconnect-replicas-dashboard/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "workers-workerd-clustering-20261203",
+    "publishedAt": "2026-12-03",
+    "titleJa": "workerdのクラスタでWorkersとDurable Objectsを自己ホスト（実験的）",
+    "summaryJa": "複数のworkerdを束ね、自前の基盤上でWorkersとDurable Objectsを動かす実験的な仕組みが公開された。各オブジェクトのSQLiteデータはオブジェクトストレージに保存され、条件付き書き込みで担当インスタンスが決まる。インスタンスが止まっても別のインスタンスが引き継ぎ、確認済みの書き込みは失われないとされる。利用には実験的フラグが必要。",
+    "serviceIds": [
+      "workers",
+      "durable-objects"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-03-workerd-self-hosted-durable-objects/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "ai-gateway-multi-provider-routing-20261202",
+    "publishedAt": "2026-12-02",
+    "titleJa": "AI Gatewayでモデル提供元を横断するルーティングに対応",
+    "summaryJa": "有効にすると、モデルを提供するどのプロバイダーへもリクエストを振り分けられるようになった。2026-12-09以降は新規ゲートウェイで既定で有効になる。試す順序を指定したり価格順に並べたりもでき、希望先が不調な場合は別の提供元が選ばれることがある。",
+    "serviceIds": [
+      "ai-gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-02-multi-provider-routing/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "cloud-workload-security-google-cloud-20261202",
+    "publishedAt": "2026-12-02",
+    "titleJa": "Cloud Workload SecurityがGoogle Cloudに対応",
+    "summaryJa": "対応先にGoogle Cloudが加わり、APIリクエストをプロキシ経由にしてポリシーで検査できるようになった。プロジェクトや場所を条件に絞り、許可した操作だけを通したり、強制を有効にした場合は違反を遮断したりできる。利用にはプロキシのバージョン0.2.0以上が必要。",
+    "serviceIds": [
+      "cloud-workload-security"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-02-google-cloud-support/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "static-route-redistribution-bgp-20261202",
+    "publishedAt": "2026-12-02",
+    "titleJa": "WANとMagic Transitで静的経路のBGP再配布を制御可能に",
+    "summaryJa": "IPsecやGREトンネル越しのBGPピアへ静的経路を知らせるかどうかを、アカウント単位で切り替えられるようになった。既定は有効で既存の動作は変わらない。無効にしても、他のピアから学んだ経路やトンネルごとに設定した広告対象は引き続き知らされる。変更はBGPセッションをリセットせずに反映される。",
+    "serviceIds": [
+      "magic-wan",
+      "magic-transit"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-02-static-route-redistribution/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "stream-binding-clips-captions-tokens-20261202",
+    "publishedAt": "2026-12-02",
+    "titleJa": "Streamバインディングで切り抜き・字幕取得・トークン生成が可能に",
+    "summaryJa": "WorkersのStreamバインディングで、既存動画の時間範囲を指定して新しい動画を作れるようになった。署名付きトークンも、有効期限やダウンロード可否、IPや国による制限を付けてAPI呼び出しなしに作れる。字幕ファイルはWebVTT形式のストリームとして取得できる。",
+    "serviceIds": [
+      "stream"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-02-stream-binding-clips-captions-tokens/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "turnstile-china-20261202",
+    "publishedAt": "2026-12-02",
+    "titleJa": "Turnstileが中国本土向けに提供開始",
+    "summaryJa": "チャレンジとトークン検証を中国本土内の接続先で行う形が選べるようになり、国境を越える通信がなくなることで10倍速くなるとされる。対象はTurnstile Enterpriseで、中国向けのスクリプトと検証用接続先を使う。ウィジェット作成時に地域として中国を選ぶ必要があり、作成後に地域は変更できない。",
+    "serviceIds": [
+      "turnstile"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-02-turnstile-in-china/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "warp-windows-ga-20261201",
+    "publishedAt": "2026-12-01",
+    "titleJa": "Cloudflare One Client for Windows v2026.9.4083.0",
+    "summaryJa": "Windows版GAのホットフィックスが公開された。対象の版でキャプティブポータル検出後にアプリ内ログイン画面が出ず、ログイン画面を開く操作も反応しない不具合を直すもの。",
+    "serviceIds": [
+      "warp-client"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-01-warp-windows-ga/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "magic-firewall-unified-routing-rate-limiting-20261201",
+    "publishedAt": "2026-12-01",
+    "titleJa": "Network Firewallのレート制限がUnified Routingに対応",
+    "summaryJa": "Unified Routingモードを使うアカウントでも、高度なNetwork Firewallのレート制限が使えるようになった。利用には対象のサブスクリプションが必要で、ベータ版の制限事項は公式ドキュメントで確認する必要がある。",
+    "serviceIds": [
+      "magic-firewall"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-01-unified-routing-rate-limiting/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "r2-bandwidth-limit-20261201",
+    "publishedAt": "2026-12-01",
+    "titleJa": "R2にアカウント既定の帯域上限100 Gbpsを設定",
+    "summaryJa": "アカウントごとに、アップロードとダウンロードそれぞれ最大100 Gbpsの既定上限が設けられた。過去の利用量に応じて上限が引き上げられているアカウントもある。超過すると新しいリクエストが429で絞られる場合があり、現在値はダッシュボードの指標画面で確認できる。",
+    "serviceIds": [
+      "r2"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-01-r2-bandwidth-limit/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "waf-release-20261201",
+    "publishedAt": "2026-12-01",
+    "titleJa": "WAFリリース（2026-12-01）で新規検知とルール更新",
+    "summaryJa": "Managed RulesetにNext.jsやMagento、PHP向けなどの新規検知が加わった。一方で、廃止されるルールや別のルールへ統合されるベータ版ルールもある。各ルールの新しいアクションはルールごとに異なるため、公式の表で個別に確認する必要がある。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-01-waf-release/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "workers-temporal-api-20261201",
+    "publishedAt": "2026-12-01",
+    "titleJa": "WorkersでTemporal APIが利用可能に",
+    "summaryJa": "日時やタイムゾーンを扱うJavaScript標準のTemporalがWorkersで使えるようになった。互換性日付が2026-12-01以降のWorkerで有効になり、それより前の場合は互換性フラグで有効化できる。日付ライブラリを同梱せずに、タイムゾーン変換や暦に沿った日付計算ができる。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-01-temporal-api/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "warp-linux-ga-20261130",
+    "publishedAt": "2026-11-30",
+    "titleJa": "Cloudflare One Client for Linux v2026.9.3927.0",
+    "summaryJa": "Linux版GAが公開された。Global Accelerationの接続先自動選択、接続状態やDEXテスト結果をまとめるDiagnosticsページ、低MTU時のバナー表示などが加わった。Path MTU Discoveryの扱いも見直されている。",
+    "serviceIds": [
+      "warp-client"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-30-warp-linux-ga/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "warp-windows-ga-20261130",
+    "publishedAt": "2026-11-30",
+    "titleJa": "Cloudflare One Client for Windows v2026.9.3927.0",
+    "summaryJa": "Windows版GAが公開された。Global Accelerationの接続先自動選択、管理者コードによるアンインストール防止、Diagnosticsページ、低MTU時のバナー表示などが加わった。Path MTU Discoveryの扱いも見直されている。",
+    "serviceIds": [
+      "warp-client"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-30-warp-windows-ga/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "warp-macos-ga-20261130",
+    "publishedAt": "2026-11-30",
+    "titleJa": "Cloudflare One Client for macOS v2026.9.3927.0",
+    "summaryJa": "macOS版GAが公開された。最低対応OSはmacOS 15.0となり、macOS 14では動作しない。Global Accelerationの接続先自動選択、Diagnosticsページ、低MTU時のバナー表示などが加わり、スリープ復帰後の接続やDNSの不具合修正も含まれる。",
+    "serviceIds": [
+      "warp-client"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-30-warp-macos-ga/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "ai-gateway-custom-metadata-limit-20261130",
+    "publishedAt": "2026-11-30",
+    "titleJa": "AI Gatewayのカスタムメタデータが1リクエスト10件までに拡大",
+    "summaryJa": "保存できるカスタムメタデータが1リクエスト5件から10件へ増えた。ログの絞り込みや支出制限、動的ルーティングの条件に使える。AI Gatewayが自動で付ける項目は上限に数えられず、利用者の最後の項目を押し出すこともなくなった。1リクエストあたりの容量上限は12 KBのまま。",
+    "serviceIds": [
+      "ai-gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-30-custom-metadata-limit/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
+    "id": "load-balancing-cmb-eu-analytics-20261130",
+    "publishedAt": "2026-11-30",
+    "titleJa": "EUに境界を設定したアカウントでもLoad Balancing分析が利用可能に",
+    "summaryJa": "Customer Metadata BoundaryをEUに設定したアカウントでも、Load Balancingのリクエスト分析とエンドポイントの健全性イベントが見られるようになった。データはEU内に保存され、ダッシュボードとAPIの両方で確認できる。変更前の期間の分析は不完全な場合がある。米国設定や境界なしのアカウントには影響しない。",
+    "serviceIds": [
+      "load-balancing"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-30-cmb-eu-analytics/",
+    "verifiedAt": "2026-12-07"
+  },
+  {
     "id": "workers-fetch-redirect-error-20261128",
     "publishedAt": "2026-11-28",
     "titleJa": "Workersのfetchでリダイレクトをエラーにできるように",
@@ -132,6 +411,18 @@
     "type": "service-update",
     "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-emergency-waf-release/",
     "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "spectrum-alpn-20261124",
+    "publishedAt": "2026-11-24",
+    "titleJa": "SpectrumでALPNを要求するクライアントが接続可能に",
+    "summaryJa": "エッジでTLSを終端するSpectrumアプリケーションで、ALPNで使うプロトコルを優先順に設定できるようになった。gRPCや直接TLSを使うデータベース接続など、ALPNがないと接続を拒むクライアントに対応する。設定したプロトコルを提示しないクライアントは、オリジンへ届く前に拒否される。設定しないアプリケーションの動作は変わらない。",
+    "serviceIds": [
+      "spectrum"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-11-24-edge-alpn/",
+    "verifiedAt": "2026-12-07"
   },
   {
     "id": "images-metadata-preservation-20261123",
