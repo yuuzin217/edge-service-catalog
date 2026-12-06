@@ -95,6 +95,30 @@
 | service | `images` | https://developers.cloudflare.com/images/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
 | service | `stream` | https://developers.cloudflare.com/stream/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
 | service | `realtime` | https://developers.cloudflare.com/realtime/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
+| update | `ai-gateway-policies-20261204` | https://developers.cloudflare.com/changelog/post/2026-12-04-policies/ | 詳細対照 | ポリシーで利用者・グループ単位にモデルや提供元を許可・拒否できる事実、支出上限のリセット周期と従来の支出制限の非推奨化を原典本文と照合。ポリシー例のJSONは転載しない。 |
+| update | `browser-run-kitesurf-updates-20261204` | https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/ | 詳細対照 | KitesurfのWebMCP追随、カスタム要素と描画の改善、メモリ削減とPDF検索対応を原典本文と照合。WPTの数値は転載せず事実のみ記述。 |
+| update | `k2-consume-latency-20261204` | https://developers.cloudflare.com/changelog/post/2026-12-04-consume-latency/ | 詳細対照 | Consumeの中央値遅延の前後値と改善率、未読が多い場合の効果、利用者側の変更不要を原典の表と照合。表は転載しない。 |
+| update | `basin-catalog-object-rbac-20261203` | https://developers.cloudflare.com/changelog/post/2026-12-03-basin-catalog-object-rbac/ | 詳細対照 | オブジェクト単位のロールと範囲指定、メタデータ操作のみを認める範囲とR2権限が別途必要な条件を原典本文と照合。 |
+| update | `basin-sql-json-documents-20261203` | https://developers.cloudflare.com/changelog/post/2026-12-03-json-document-size-limit-increase/ | 詳細対照 | JSON文書の上限が2,000バイトから16 MiBへ上がった事実と対象関数の範囲を原典本文と照合。関数名の一覧は転載しない。 |
+| update | `stream-queues-event-subscriptions-20261203` | https://developers.cloudflare.com/changelog/post/2026-12-03-event-subscriptions/ | 詳細対照 | Queues購読で受けられる14種類のイベントとキューごとの振り分け、ウェブフックとの違いを原典本文と照合。コマンド例は転載しない。 |
+| update | `cloudflare-tunnel-disconnect-replicas-20261203` | https://developers.cloudflare.com/changelog/post/2026-12-03-disconnect-replicas-dashboard/ | 詳細対照 | ダッシュボードからの一括・個別切断と、トークンローテーション時に接続中レプリカも切断できる事実を原典本文と照合。 |
+| update | `workers-workerd-clustering-20261203` | https://developers.cloudflare.com/changelog/post/2026-12-03-workerd-self-hosted-durable-objects/ | 詳細対照 | workerdクラスタの実験的提供、バケット保存と条件付き書き込みによる担当決定、引き継ぎ時の扱いを原典本文と照合。設定例や資格情報は転載しない。 |
+| update | `ai-gateway-multi-provider-routing-20261202` | https://developers.cloudflare.com/changelog/post/2026-12-02-multi-provider-routing/ | 詳細対照 | 提供元横断の振り分け、2026-12-09以降の新規分の既定有効化、順序指定と価格順を原典本文と照合。コード例は転載しない。 |
+| update | `cloud-workload-security-google-cloud-20261202` | https://developers.cloudflare.com/changelog/post/2026-12-02-google-cloud-support/ | 詳細対照 | Google Cloud対応、プロジェクトや場所での絞り込み、プロキシ0.2.0以上の要件を原典本文と照合。フィルタ式は転載しない。 |
+| update | `static-route-redistribution-bgp-20261202` | https://developers.cloudflare.com/changelog/post/2026-12-02-static-route-redistribution/ | 詳細対照 | 静的経路の再配布を切り替えられる事実、既定有効と無効時の広告範囲、セッションをリセットしない反映を原典本文と照合。 |
+| update | `stream-binding-clips-captions-tokens-20261202` | https://developers.cloudflare.com/changelog/post/2026-12-02-stream-binding-clips-captions-tokens/ | 詳細対照 | バインディングでの切り抜き、制限付きトークン生成、字幕のWebVTT取得を原典本文と照合。コード例は転載しない。 |
+| update | `turnstile-china-20261202` | https://developers.cloudflare.com/changelog/post/2026-12-02-turnstile-in-china/ | 詳細対照 | 中国本土内の接続先で処理する提供形態、Enterprise対象、作成時に地域を選ぶ制約を原典本文と照合。スクリプトや秘密情報は転載しない。 |
+| update | `warp-windows-ga-20261201` | https://developers.cloudflare.com/changelog/post/2026-12-01-warp-windows-ga/ | 詳細対照 | Windows GA版2026.9.4083.0がホットフィックスである事実と、キャプティブポータルのログイン画面が出ない不具合の対象版を原典本文と照合。 |
+| update | `magic-firewall-unified-routing-rate-limiting-20261201` | https://developers.cloudflare.com/changelog/post/2026-12-01-unified-routing-rate-limiting/ | 詳細対照 | Unified Routingでのレート制限対応と対象サブスクリプションの要件を原典本文と照合。原典が短文のため要約も短い事実のみに留めた。 |
+| update | `r2-bandwidth-limit-20261201` | https://developers.cloudflare.com/changelog/post/2026-12-01-r2-bandwidth-limit/ | 詳細対照 | 上り下り各100 Gbpsの既定上限、超過時の429と確認場所を原典本文と照合。 |
+| update | `waf-release-20261201` | https://developers.cloudflare.com/changelog/post/2026-12-01-waf-release/ | 詳細対照 | 新規検知の追加、廃止と統合されるルール、ルールごとのアクション差を原典のルール表と照合。表は転載しない。 |
+| update | `workers-temporal-api-20261201` | https://developers.cloudflare.com/changelog/post/2026-12-01-temporal-api/ | 詳細対照 | Temporal対応、互換性日付2026-12-01以降での有効化とフラグでの有効化を原典本文と照合。コード例は転載しない。 |
+| update | `warp-linux-ga-20261130` | https://developers.cloudflare.com/changelog/post/2026-11-30-warp-linux-ga/ | 詳細対照 | Linux GA版2026.9.3927.0の主な追加（接続先自動選択、Diagnostics、低MTUバナー）とMTU処理の見直しを原典の変更一覧と照合。 |
+| update | `warp-windows-ga-20261130` | https://developers.cloudflare.com/changelog/post/2026-11-30-warp-windows-ga/ | 詳細対照 | Windows GA版2026.9.3927.0の主な追加（接続先自動選択、アンインストール防止、Diagnostics）とMTU処理の見直しを原典の変更一覧と照合。 |
+| update | `warp-macos-ga-20261130` | https://developers.cloudflare.com/changelog/post/2026-11-30-warp-macos-ga/ | 詳細対照 | macOS GA版2026.9.3927.0の最低対応OS 15.0と14非対応、主な追加を原典の変更一覧と照合。 |
+| update | `ai-gateway-custom-metadata-limit-20261130` | https://developers.cloudflare.com/changelog/post/2026-11-30-custom-metadata-limit/ | 詳細対照 | カスタムメタデータの上限が5件から10件へ増えた事実、自動付与項目の数え方と12 KB上限を原典本文と照合。ヘッダー例は転載しない。 |
+| update | `load-balancing-cmb-eu-analytics-20261130` | https://developers.cloudflare.com/changelog/post/2026-11-30-cmb-eu-analytics/ | 詳細対照 | EU境界アカウントでの分析提供、EU内保存と変更前期間の注意、対象外アカウントへの影響なしを原典本文と照合。データセット名は転載しない。 |
+| update | `spectrum-alpn-20261124` | https://developers.cloudflare.com/changelog/post/2026-11-24-edge-alpn/ | 詳細対照 | エッジ終端のSpectrumでALPNプロトコルを優先順に設定できる事実、提示しないクライアントの拒否と未設定時の動作不変を原典本文と照合。設定例は転載しない。2026-11-30回で取りこぼした分の回収。 |
 | update | `workers-fetch-redirect-error-20261128` | https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/ | 詳細対照 | redirect: "error"の追加で3モードがそろった事実、リダイレクト時のTypeError拒否と304の扱いを原典本文と照合。コード例は転載せず事実のみを独自要約。 |
 | update | `ai-search-search-for-agents-20261125` | https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/ | 詳細対照 | 有効化でAI Searchが自動作成され検索エンドポイントが公開される事実、Markdown結果と全プラン提供・AI Search料金適用を原典本文と照合。curl例は転載しない。 |
 | update | `pipelines-sink-credentials-update-20261125` | https://developers.cloudflare.com/changelog/post/2026-11-25-update-sink-credentials-and-pipelines/ | 詳細対照 | シンク資格情報を再作成なしで更新できる事実、失敗パイプラインの自動再起動と編集権限の要件を原典本文と照合。curl例や資格情報の値は転載しない。 |
