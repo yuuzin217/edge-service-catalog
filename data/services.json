@@ -654,9 +654,9 @@
     "sourceUrls": [
       "https://developers.cloudflare.com/artifacts/"
     ],
-    "releaseStatus": null,
+    "releaseStatus": "一般提供",
     "featuredOrder": null,
-    "verifiedAt": "2026-10-20"
+    "verifiedAt": "2026-12-14"
   },
   {
     "id": "workers-ai",

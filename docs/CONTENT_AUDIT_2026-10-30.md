@@ -95,6 +95,33 @@
 | service | `images` | https://developers.cloudflare.com/images/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
 | service | `stream` | https://developers.cloudflare.com/stream/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
 | service | `realtime` | https://developers.cloudflare.com/realtime/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
+| update | `workers-ai-clef-2-20261211` | https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/ | 詳細対照 | 第2世代モデル名、画像上限が4枚から32枚へ増えた事実、応答速度と料金が従来と同じ範囲である点を原典本文と照合。ベンチマーク表やコード例は転載しない。 |
+| update | `ai-search-search-for-agents-api-20261211` | https://developers.cloudflare.com/changelog/post/2026-12-11-search-for-agents-api/ | 詳細対照 | ゾーン設定の有効化とインスタンス側フィールドで結び付ける手順、名前空間の扱いとnullでの解除を原典本文と照合。curl例やゾーンIDの値は転載しない。 |
+| update | `stream-fast-preview-20261211` | https://developers.cloudflare.com/changelog/post/2026-12-11-fast-preview/ | 詳細対照 | previewFirst指定で先行再生できる事実、20〜30%の高速化、任意指定である点と対象条件を原典本文と照合。コマンド例や変換例は転載しない。 |
+| update | `stream-one-generated-caption-20261211` | https://developers.cloudflare.com/changelog/post/2026-12-11-one-generated-caption-per-video/ | 詳細対照 | 生成字幕が動画ごとに1件までとなり追加生成が409になる事実、翻訳ではない点と差し替え・失敗時の扱いを原典本文と照合。 |
+| update | `waf-emergency-20261211` | https://developers.cloudflare.com/changelog/post/2026-12-11-emergency-waf-release/ | 詳細対照 | CVE-2026-105519向け新規検知がManagedとFreeの両ルールセットへBlockで追加された事実を原典のルール表と照合。表は転載しない。 |
+| update | `ai-gateway-policy-spend-alerts-20261210` | https://developers.cloudflare.com/changelog/post/2026-12-10-policy-spend-alerts/ | 詳細対照 | 上限に対する割合しきい値が最大5件まで設定できる事実と、メール・ウェブフック通知、設定場所を原典本文と照合。JSON例は転載しない。 |
+| update | `artifacts-ga-20261210` | https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/ | 詳細対照 | 一般提供とWorkers Freeへの含有、無料枠の操作・保存量、ローカル開発のイベント購読と浅いフォークを原典本文と照合。料金表は転載せず事実のみ記述。あわせてservices.jsonのartifactsの提供状況を一般提供へ更新（要約文は変更なし）。 |
+| update | `cloud-workload-security-proxy-030-20261210` | https://developers.cloudflare.com/changelog/post/2026-12-10-cws-proxy-0-3-0/ | 詳細対照 | 版数0.3.0、SigV4A対応、転送ヘッダー付与、ログのタグ形式変更とRegoフィールドの非推奨化を原典本文と照合。 |
+| update | `access-public-path-overrides-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-access-public-path-overrides/ | 詳細対照 | 公開パスの上書きで一部パスだけ認証を飛ばせる事実、別アプリ不要である点とパスの指定方法を原典本文と照合。画面画像は転載しない。 |
+| update | `agents-createai-clef-decisions-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-createai-clef-decisions/ | 詳細対照 | ai.decision()の追加、対象モデルと3形式の質問、実験的である点と必要版数を原典本文と照合。コード例は転載しない。 |
+| update | `browser-run-quick-actions-validation-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-br-quick-actions-validation/ | 詳細対照 | 成立しない待機指定とビューポート値が400になる事実、/scrapeと/linksで指定が効くようになった点を原典本文と照合。 |
+| update | `gateway-traffic-profiles-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-traffic-profiles/ | 詳細対照 | 条件の組を名前付きで再利用できる事実、1区分のみで構成される点と一括反映・切り離しを原典本文と照合。 |
+| update | `security-center-terraform-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-security-center-terraform/ | 詳細対照 | security.txtとスキャン設定をTerraformの2リソースで管理できる事実を原典本文と照合。設定例は転載しない。 |
+| update | `waf-emergency-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-emergency-waf-release/ | 詳細対照 | CVE-2026-145705とCVE-2026-142748向け新規検知の追加と既存検知の改名（内容不変）を原典のルール表と照合。表は転載しない。 |
+| update | `waf-release-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-waf-release/ | 詳細対照 | CVE-2026-131914の検知がLogからBlockへ移った事実と、CVE-2026-21589のベータ版ルールの統合を原典のルール表と照合。表は転載しない。 |
+| update | `workers-ai-clairic-faster-20261209` | https://developers.cloudflare.com/changelog/post/2026-12-09-clairic-faster-more-images/ | 詳細対照 | 遅延改善の範囲、画像・ページ上限が4から32への増加、精度不変と割引終了後の料金を原典本文と照合。表やコード例は転載しない。 |
+| update | `agents-pi18-opencode24-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-pi-harness-pi-1-8/ | 詳細対照 | SDK v0.35.1でのPi 1.8とOpenCode 2.4対応、保存形式変更により旧版へ戻せない注意とoperationIdの制約を原典本文と照合。 |
+| update | `artifacts-shallow-fork-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-shallow-fork/ | 詳細対照 | 1コミットのファイルだけを写し履歴や他ブランチを持ち込まない事実を原典本文と照合。API例は転載しない。 |
+| update | `containers-manage-snapshots-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-manage-snapshots/ | 詳細対照 | スナップショットの一覧・取得・削除がCLIとAPIで可能になった事実と、削除の制約を原典本文と照合。コマンド例は転載しない。 |
+| update | `containers-shell-without-ssh-keys-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-shell-without-ssh-keys/ | 詳細対照 | キーなし接続の対象ポリシーと、対象外の場合やポート転送ではOpenSSHを使う点を原典本文と照合。 |
+| update | `gateway-device-attributes-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-device-attribute-selectors/ | 詳細対照 | 端末属性を姿勢チェックなしで条件にできる事実、セレクターの種類とポリシー種別ごとの対象を原典本文と照合。式の例は転載しない。 |
+| update | `r2-pricing-2027-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/ | 詳細対照 | Standard保存料金の新旧額と契約種別ごとの適用時期、その他料金と外向き転送無料が不変である点を原典の表と照合。表は転載せず金額と日付の事実のみ記述。 |
+| update | `waf-ai-security-prompt-injection-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-ai-security-for-apps-prompt-injection-detection/ | 詳細対照 | 検知モデルの更新と、検知スコアの観測値が変わり得る点を原典本文と照合。原典が短文のため要約も短い事実のみに留めた。 |
+| update | `waf-emergency-20261208` | https://developers.cloudflare.com/changelog/post/2026-12-08-emergency-waf-release/ | 詳細対照 | 両ルールセットへの緊急更新と異常URLパスの検知追加を原典のルール表と照合。原典に脆弱性の個別説明がないため、要約でも推測を加えていない。表は転載しない。 |
+| update | `api-shield-schema-analytics-beta-20261207` | https://developers.cloudflare.com/changelog/post/2026-12-07-learned-schema-analytics/ | 詳細対照 | ベータ提供である明記、違反の内訳やサンプルを確認できる範囲、読み取り専用で推定値である注意を原典本文と照合。 |
+| update | `basin-sql-query-latency-20261207` | https://developers.cloudflare.com/changelog/post/2026-12-07-basin-sql-query-latency-improvements/ | 詳細対照 | メタデータ取得の3つの改善と遅延の改善率、キャッシュ時も最新確認を行う点を原典本文と照合。表は転載しない。 |
+| update | `r2-legacy-custom-domain-deprecated-20261207` | https://developers.cloudflare.com/changelog/post/2026-12-07-r2-legacy-custom-domain-routes-deprecated/ | 詳細対照 | 旧パスの非推奨化と2027-06-30の終了、後継パスの機能と移行時に必要な項目を原典本文と照合。curl例は転載しない。 |
 | update | `ai-gateway-policies-20261204` | https://developers.cloudflare.com/changelog/post/2026-12-04-policies/ | 詳細対照 | ポリシーで利用者・グループ単位にモデルや提供元を許可・拒否できる事実、支出上限のリセット周期と従来の支出制限の非推奨化を原典本文と照合。ポリシー例のJSONは転載しない。 |
 | update | `browser-run-kitesurf-updates-20261204` | https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/ | 詳細対照 | KitesurfのWebMCP追随、カスタム要素と描画の改善、メモリ削減とPDF検索対応を原典本文と照合。WPTの数値は転載せず事実のみ記述。 |
 | update | `k2-consume-latency-20261204` | https://developers.cloudflare.com/changelog/post/2026-12-04-consume-latency/ | 詳細対照 | Consumeの中央値遅延の前後値と改善率、未読が多い場合の効果、利用者側の変更不要を原典の表と照合。表は転載しない。 |

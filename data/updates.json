@@ -1,5 +1,330 @@
 [
   {
+    "id": "workers-ai-clef-2-20261211",
+    "publishedAt": "2026-12-11",
+    "titleJa": "Workers AIに判定モデルClef 2が登場",
+    "summaryJa": "第2世代の判定モデル @cf/cloudflare/clef-2 がWorkers AIで使えるようになった。テキスト・JSON・画像を一度に読み、1リクエストで最大32枚の画像を扱える（従来は4枚）。典型的な応答は約100ミリ秒で、長い入力では従来モデルより最大2.7倍速い。料金は入力100万トークンあたり0.24ドルで従来と同じ、出力トークンは無料。",
+    "serviceIds": [
+      "workers-ai"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "ai-search-search-for-agents-api-20261211",
+    "publishedAt": "2026-12-11",
+    "titleJa": "Search for AgentsをAPIから有効化可能に",
+    "summaryJa": "Search for AgentsをCloudflare APIで有効化できるようになった。ゾーン設定 search_for_agents をオンにし、AI Searchインスタンスの作成・更新時に同名フィールドでゾーンとホスト名を結び付ける。インスタンスはどの名前空間でも使え、nullを送ると結び付けを外せる。",
+    "serviceIds": [
+      "ai-search"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-11-search-for-agents-api/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "stream-fast-preview-20261211",
+    "publishedAt": "2026-12-11",
+    "titleJa": "Streamで高画質プレビューを先に再生可能に",
+    "summaryJa": "アップロード時に encodingMode へ previewFirst を指定すると、対象動画はエンコード完了を待たずに元の画質のプレビューを先に再生できる。プレビューが再生可能になるまでの時間は20〜30%短くなり、再生は最も圧縮の少ない画質から始まる。指定は任意で、条件を満たさない動画は従来の処理になる。",
+    "serviceIds": [
+      "stream"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-11-fast-preview/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "stream-one-generated-caption-20261211",
+    "publishedAt": "2026-12-11",
+    "titleJa": "Streamの自動生成字幕は動画ごとに1件まで",
+    "summaryJa": "Streamで自動生成できる字幕が動画ごとに1件までになった。別の言語で追加生成しようとすると409 Conflictが返る。生成字幕は音声の文字起こしであり翻訳ではないため、差し替えは削除して再生成し、翻訳は字幕ファイルを別にアップロードする。生成に失敗した場合は削除せず再試行できる。",
+    "serviceIds": [
+      "stream"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-11-one-generated-caption-per-video/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "waf-emergency-20261211",
+    "publishedAt": "2026-12-11",
+    "titleJa": "WAF緊急リリース（2026-12-11）でIIS向け検知を追加",
+    "summaryJa": "Microsoft IISのリモートコード実行の脆弱性CVE-2026-105519に対応する新規検知が、Managed RulesetとFree Rulesetの両方に追加され、アクションはBlock。ASP.NET Forms認証の回避に関わる問題への対処である。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-11-emergency-waf-release/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "ai-gateway-policy-spend-alerts-20261210",
+    "publishedAt": "2026-12-10",
+    "titleJa": "AI Gatewayポリシーの支出上限に近づくと通知可能に",
+    "summaryJa": "ポリシーの支出上限に対して1〜100%のしきい値を最大5件まで設定し、上限への接近や到達をメールやウェブフックで知らせられるようになった。設定はダッシュボードとAPIのどちらからでも行え、通知先はゲートウェイの設定画面で登録する。",
+    "serviceIds": [
+      "ai-gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-10-policy-spend-alerts/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "artifacts-ga-20261210",
+    "publishedAt": "2026-12-10",
+    "titleJa": "Artifactsが一般提供になりWorkers Freeでも利用可能に",
+    "summaryJa": "Gitでやり取りできるバージョン管理型ストレージのArtifactsが一般提供になった。Workers Freeプランでも、操作回数や保存量（合計100 MBまで、1リポジトリあたり32 MBまで）に上限付きで使える。あわせてローカル開発でのGitイベント購読や、履歴を持たない浅いフォークも利用できるようになった。",
+    "serviceIds": [
+      "artifacts"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "cloud-workload-security-proxy-030-20261210",
+    "publishedAt": "2026-12-10",
+    "titleJa": "Cloud Workload Securityプロキシ0.3.0を公開",
+    "summaryJa": "CWSプロキシ0.3.0でAWS SigV4A資格情報に対応し、検査対象リクエストへ転送元を示すヘッダーを付けるようになった。リクエストログにはポリシーセットとワークロードのタグが含まれ、タグの形式が配列からキーと値の組に変わるため、ログを解析する側は対応が必要。RegoポリシーのAWSサービス用フィールドも新しい共通フィールドへ置き換わり、旧フィールドは非推奨になった。",
+    "serviceIds": [
+      "cloud-workload-security"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-10-cws-proxy-0-3-0/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "access-public-path-overrides-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "Accessで特定パスだけを公開設定可能に",
+    "summaryJa": "自己ホスト型のAccessアプリケーションに公開パスの上書き設定が加わり、ヘルスチェックやウェブフックの受け口など一部のパスだけを認証なしで公開できるようになった。別のBypass用アプリケーションを作る必要はなく、対象パスへのリクエストはAccessの認証とポリシー確認を飛ばす。パスは完全一致か末尾のワイルドカードで指定する。",
+    "serviceIds": [
+      "access"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-access-public-path-overrides/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "agents-createai-clef-decisions-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "Agents SDKのcreateAIにai.decision()を追加",
+    "summaryJa": "Agents SDK v0.35.1の createAI に ai.decision() が加わり、Workers AIの判定モデルClefとClef-flashへ型付きの質問を投げられるようになった。質問は真偽・選択・スコアの3形式で、テキスト・JSON・画像を状態として渡せる。各回答には確率や信頼度が付く。この機能は実験的で、利用には ai と @ai-sdk/provider の指定版数以上が必要。",
+    "serviceIds": [
+      "agents",
+      "workers-ai"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-createai-clef-decisions/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "browser-run-quick-actions-validation-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "Browser RunのQuick Actionsが成立しないリクエストを即時拒否",
+    "summaryJa": "Quick Actionsで、待機時間が処理上限を使い切る指定やChromeが適用できないビューポート値が、実行前に400で弾かれるようになった。従来は遅れて失敗したり、指定と異なる結果が返ったりしていた。あわせて /scrape と /links でも待機やスクリプト挿入の指定が実際に効くようになった。",
+    "serviceIds": [
+      "browser-run"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-br-quick-actions-validation/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "gateway-traffic-profiles-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "Gatewayでポリシー条件をトラフィックプロファイルとして再利用可能に",
+    "summaryJa": "Gatewayにトラフィックプロファイルが加わり、通信・本人確認・端末状態のいずれか1区分の条件の組に名前を付けて複数のポリシーで使い回せるようになった。プロファイルを直すと参照している全ポリシーへ反映され、個別のポリシーだけ切り離して条件をそのまま残すこともできる。",
+    "serviceIds": [
+      "gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-traffic-profiles/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "security-center-terraform-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "Security Centerのsecurity.txtとスキャンをTerraformで管理可能に",
+    "summaryJa": "security.txtファイルの公開設定と、Security Insightsスキャンの有効・無効をTerraformで管理できるようになった。専用の2つのリソースで宣言でき、他のCloudflare設定とあわせて版管理できる。",
+    "serviceIds": [
+      "security-center"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-security-center-terraform/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "waf-emergency-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "WAF緊急リリース（2026-12-09）でHTTP.sysとASP.NET向け検知を追加",
+    "summaryJa": "Microsoft HTTP.sysの情報漏えいCVE-2026-145705と、ASP.NETのコードインジェクションCVE-2026-142748に対応する新規検知がManaged RulesetとFree Rulesetに追加され、いずれもBlock。既存の異常URLパスの検知はCVE-2026-142748を示す名前に変わったが、検知内容とアクションは変わらない。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-emergency-waf-release/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "waf-release-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "WAFリリース（2026-12-09）で新規検知がBlockへ移行",
+    "summaryJa": "Managed Rulesetで、Microsoft ASP.NETの逆シリアル化に関する新規検知CVE-2026-131914がLogからBlockへ移った。Atlassianの任意ファイルアクセスCVE-2026-21589のベータ版ルールは、元のルールへ統合された。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-waf-release/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "workers-ai-clairic-faster-20261209",
+    "publishedAt": "2026-12-09",
+    "titleJa": "Workers AIのClairicが高速化し32ページまで処理可能に",
+    "summaryJa": "文書抽出モデルClairicとClairic Flashの応答が速くなり、中央値の遅延は入力形式により22〜66%下がった。抽出精度は変わらない。1リクエストで扱える画像やPDFページは4件から32件へ増え、複数ページの文書をまとめて渡せる。開始時の割引は2026-12-01で終わり、Clairicは入力100万トークンあたり0.24ドルになった。利用者側の変更は不要。",
+    "serviceIds": [
+      "workers-ai"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-09-clairic-faster-more-images/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "agents-pi18-opencode24-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "Agents SDKがPi 1.8とOpenCode 2.4に対応",
+    "summaryJa": "Agents SDK v0.35.1で、PiHarnessはPi 1.8、OpenCodeハーネスはOpenCode 2.4で動くようになった。Pi側は保存処理の不具合修正と高速化を含む。注意として、Pi 1.8で起動したDurable Objectは保存形式が変わるためSDK 0.34へは戻せず、空のoperationIdも受け付けなくなった。OpenCode側も保存テーブルの変更後は旧版へ戻せない。",
+    "serviceIds": [
+      "agents"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-pi-harness-pi-1-8/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "artifacts-shallow-fork-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "Artifactsで1コミットだけの浅いフォークが可能に",
+    "summaryJa": "Artifactsに浅いフォークが加わり、指定した1コミットのファイルだけを新しいリポジトリへ写せるようになった。過去の履歴や他のブランチ・タグ、削除済みファイルは持ち込まれず、新しいリポジトリは単一コミットから始まる。複製はArtifacts側で完結するため、大きなリポジトリをダウンロードして送り直す必要はない。",
+    "serviceIds": [
+      "artifacts"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-shallow-fork/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "containers-manage-snapshots-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "ContainersのスナップショットをCLIとAPIで管理可能に",
+    "summaryJa": "ContainersのスナップショットをCloudflare CLIとAPIで一覧・取得・削除できるようになった。従来は作成と復元のみで、IDの管理は利用者側で行い、期限前の削除もできなかった。削除は取り消せず、他のスナップショットの土台になっているものは子から先に消す必要がある。",
+    "serviceIds": [
+      "containers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-manage-snapshots/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "containers-shell-without-ssh-keys-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "ContainersへSSHキーなしでシェル接続可能に",
+    "summaryJa": "cfとWranglerの containers ssh で、SSHキーなしに実行中コンテナへシェル接続できるようになった。公開キーの登録もローカルのOpenSSHも不要。対象は durable_object スケジューリングポリシーのコンテナで、管轄指定がある場合や default ポリシーの場合は従来のOpenSSH接続を使う。ポート転送とSFTPもOpenSSH経由のまま。",
+    "serviceIds": [
+      "containers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-shell-without-ssh-keys/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "gateway-device-attributes-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "Gatewayポリシーで端末の属性を直接指定可能に",
+    "summaryJa": "Gatewayポリシーで、端末の姿勢チェックを作らなくてもOSや名前、シリアル番号、製造元、型番、クライアント版数、タグといった端末属性を直接条件にできるようになった。DNSポリシーでは全ての端末セレクターが使え、名前解決前に端末を絞れる。他のポリシー種別でも登録済みCloudflare One Clientの端末が対象になる。端末の健全性を見る姿勢チェックは従来どおり使う。",
+    "serviceIds": [
+      "gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-device-attribute-selectors/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "r2-pricing-2027-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "R2のStandard保存料金が2027年に値上げ",
+    "summaryJa": "R2のStandardストレージ料金が1 GB月あたり0.015ドルから0.0185ドルへ上がる。2027-01-01以降に新規契約した場合は最初から新料金、既存の従量契約は2027-03-15まで旧料金が続く。契約顧客は契約更新まで現行料金。その他の料金と無料の外向き転送は変わらない。あわせて専用回線で帯域を予約する等の高帯域向け選択肢が案内された。",
+    "serviceIds": [
+      "r2"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "waf-ai-security-prompt-injection-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "AI Security for Appsのプロンプトインジェクション検知モデルを更新",
+    "summaryJa": "AI Security for Appsのプロンプトインジェクション検知モデルが新しいものに置き換わり、検知の精度が上がった。これにより、検知スコア cf.llm.prompt.injection_score の観測値が以前と変わる場合がある。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-ai-security-for-apps-prompt-injection-detection/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "waf-emergency-20261208",
+    "publishedAt": "2026-12-08",
+    "titleJa": "WAF緊急リリース（2026-12-08）で新規検知を追加",
+    "summaryJa": "新たに見つかった脆弱性への対応として、Managed RulesetとFree Rulesetに緊急の更新が入った。異常なURLパスへのコードインジェクション検知が両ルールセットに追加されている。個別のルール内容は公式の表で確認する必要がある。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-emergency-waf-release/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "api-shield-schema-analytics-beta-20261207",
+    "publishedAt": "2026-12-07",
+    "titleJa": "API Shieldにスキーマ分析（ベータ）を追加",
+    "summaryJa": "API ShieldにSchema analyticsがベータで加わり、自動学習したスキーマへの違反リクエストを、検証を強制する前に調べられるようになった。保存済み操作の詳細画面で、日ごとの違反割合や、項目と制約ごとにまとめた違反、サンプルリクエストを確認できる。現在は読み取り専用で、数値や例はサンプリングに基づく推定である。",
+    "serviceIds": [
+      "api-shield"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-07-learned-schema-analytics/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "basin-sql-query-latency-20261207",
+    "publishedAt": "2026-12-07",
+    "titleJa": "Basin SQLの読み取りクエリが最大65%高速化",
+    "summaryJa": "Basin SQLの読み取りクエリで、Icebergテーブルメタデータの読み込みが速くなった。参照先スナップショットだけの取得、メタデータのキャッシュ、応答の圧縮により、中央値の遅延は56%、95パーセンタイルは65%下がった。キャッシュを使う場合も毎回カタログへ最新か確認するため、結果が古くなることはなく、設定変更も不要。",
+    "serviceIds": [
+      "basin"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-07-basin-sql-query-latency-improvements/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
+    "id": "r2-legacy-custom-domain-deprecated-20261207",
+    "publishedAt": "2026-12-07",
+    "titleJa": "R2の旧カスタムドメインAPIが非推奨に",
+    "summaryJa": "バケット名を含む旧パス配下のR2カスタムドメインAPIが非推奨になり、2027-06-30で動かなくなる。後継は /domains/custom 配下のAPIで、ドメインの有効状態の取得やTLS設定もできる。移行時はパス変更に加え、接続時に enabled と zoneId を送る必要がある。旧ルートの成功応答には非推奨を示すヘッダーが付くようになった。",
+    "serviceIds": [
+      "r2"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-07-r2-legacy-custom-domain-routes-deprecated/",
+    "verifiedAt": "2026-12-14"
+  },
+  {
     "id": "ai-gateway-policies-20261204",
     "publishedAt": "2026-12-04",
     "titleJa": "AI Gatewayにポリシーを導入し、利用者ごとの制御が可能に",
