@@ -1,5 +1,403 @@
 [
   {
+    "id": "cloud-workload-security-proxy-040-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Cloud Workload Securityプロキシ0.4.0を公開",
+    "summaryJa": "CWSプロキシ0.4.0でNebiusに対応し、ネイティブgRPCリクエストも検査できるようになった。宛先ACLは最初に一致した項目ではなく最も具体的な項目が優先され、同程度ならBlockが適用される。ポリシーはauthorization等の機微なヘッダーを送信時の値で受け取るようになり（ログでは伏せられる）、GCPのテナント構造やCloudflareのゾーンIDなど新しいフィルタ項目も加わった。新項目を使うには全プロキシを0.4.0へ上げる必要がある。",
+    "serviceIds": [
+      "cloud-workload-security"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-cws-proxy-0-4-0/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "waf-emergency-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "WAF緊急リリース（2026-12-18）でNode.js向け検知を追加",
+    "summaryJa": "Node.js 26のJSON.parse()に関するメモリ破損の脆弱性CVE-2026-143945に対応する新規検知がManaged Rulesetに追加され、アクションはBlock。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-emergency-waf-release/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "realtime-turn-keys-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Realtimeの新しいTURNキーで資格情報の生成が高速・堅牢に",
+    "summaryJa": "新しいTURNキーでは、秘密がk1で始まりCloudflare側で直接検証できる署名を持つため、キー参照に失敗しても資格情報を生成できる。応答のCookieを次のリクエストで返すと参照を省略でき、大量生成時の遅延を減らせる。customIdentifierは最大64文字まで受け付けるようになった。従来の16進数64文字の秘密を持つキーもそのまま使えるが、新方式へはキーの作り直しが必要。",
+    "serviceIds": [
+      "realtime"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-turn-credential-keys/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "gateway-regional-certificates-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Gatewayの地域別証明書と処理地域の自己切り替えに対応",
+    "summaryJa": "Cloudflare Oneの処理地域を、ダッシュボードやAPIからアカウントに割り当てられた地域や既定のEarthへ切り替えられるようになった。従来はCloudflareへの依頼が必要だった。GatewayのTLS検査では地域ごとにCloudflare管理・顧客管理の証明書を用意でき、秘密鍵の利用はGeo Key Managerでその地域内に制限される。",
+    "serviceIds": [
+      "gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-regional-gateway-certificates/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "access-hostname-targets-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Access for Infrastructureの対象をホスト名で指定可能に（ベータ）",
+    "summaryJa": "Access for Infrastructureの接続対象をIPアドレスではなくホスト名で作れるようになった（ベータ）。サーバーのIPが変わっても対象を作り直す必要がない。利用にはTunnelまたはMeshへのホスト名ルートが必要で、既存のインフラストラクチャアプリはホスト名やタグでの選択のまま使える。ブラウザー型RDPにも対応する。",
+    "serviceIds": [
+      "access"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-hostname-targets/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "cloudflare-tunnel-exact-hostname-routes-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "TunnelとMeshのホスト名ルートで単一ホスト名だけを指定可能に",
+    "summaryJa": "TunnelまたはMeshノードへのホスト名ルートに、サブドメインを含む従来方式に加え、そのホスト名だけに一致するexact方式が加わった。親ドメインと別のトンネルへ1ホストだけ振り分けられる。一致するルートが複数ある場合はexactが優先され、次に最も長いサフィックスが選ばれる。APIではmatch_typeで指定する。",
+    "serviceIds": [
+      "cloudflare-tunnel"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-exact-hostname-routes/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "access-service-token-limit-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Accessのサービストークンの既定上限が1,000件に拡大",
+    "summaryJa": "アカウントあたりのAccessサービストークンの既定上限が50件から1,000件へ上がった。アカウントに個別の上限が設定されている場合は、その上限がそのまま維持される。",
+    "serviceIds": [
+      "access"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-service-token-limit-increase/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "access-oauth-device-flow-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "AccessがOAuth 2.0デバイス認可グラントに対応",
+    "summaryJa": "SSH先やコンテナ内のCLIなど、コールバック用ポートを転送できない環境からでも、Accessで保護されたアプリへサインインできるようになった。CLIが表示するURLと短いコードをブラウザーで確認するとトークンが発行される。ポリシーの端末状態や送信元IPの確認は、CLIが動くマシンではなく承認に使う端末とネットワークに対して行われる。",
+    "serviceIds": [
+      "access"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-access-oauth-device-flow/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "ai-gateway-scoped-tokens-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "AI GatewayのAPIトークンを特定ゲートウェイに限定可能に",
+    "summaryJa": "APIトークンを、選んだゲートウェイだけに使えるよう限定できるようになった。実行・読み取り・書き込みの3権限は重ならないため、推論と管理の両方には実行と書き込みの両方が要る。ゲートウェイを指定したREST APIの推論リクエストでは、Workers AI権限ではなくAI Gateway Runトークンでも呼び出せるようになった。トークンはゲートウェイの再作成では引き継がれない内部IDに結び付く。",
+    "serviceIds": [
+      "ai-gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-gateway-scoped-tokens/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "bots-precursor-interstitial-charts-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "PrecursorのInterstitial結果チャートを追加",
+    "summaryJa": "Precursor Interstitialの結果をダッシュボードのSecurity > Analytics > Sessionsで見られるようになった。表示された件数の推移（通過・失敗）、表示されなかった件数（有効なクリアランス保持・設定オフで抑制）、パス別の内訳の3チャートが全プランで使え、対象期間は直近7日。ルール変更の影響を事前に見積もれる。",
+    "serviceIds": [
+      "bots"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-precursor-interstitial-analytics/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "access-infrastructure-ssh-actions-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Access for InfrastructureでSSHの許可操作を選べるように（ベータ）",
+    "summaryJa": "SSHサーバーへ接続できる利用者ごとに、対話シェル、リモートコマンド実行、SFTP、ポート転送のどれを許可するかをポリシー単位で選べるようになった（ベータ、全Zero Trustプラン）。新規ポリシーの既定は対話シェルとリモートコマンド実行で、既存ポリシーは変更するまで従来の動作を保つ。複数のポリシーに一致する場合は、どれかで許可された操作が使える。",
+    "serviceIds": [
+      "access"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-infrastructure-ssh-allowed-actions/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "browser-run-crawl-owned-zones-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Browser Runの/crawlで自社サイトを高速クロール可能に",
+    "summaryJa": "/crawlにownedZoneCrawlパラメーターが加わり、自分のアカウントが所有するゾーンのサイトではrobots.txtのcrawl-delayを無視して最大10ページを同時に取得できるようになった。応答に応じて同時取得数は自動調整され、5xxやタイムアウトでは減速し、429ではRetry-Afterの間止まる。Allow/DisallowやContent Signalsは引き続き適用され、対象外サイトは従来の速度でクロールされる。",
+    "serviceIds": [
+      "browser-run"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-crawl-owned-zones/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "bots-anomaly-detection-retired-20261218",
+    "publishedAt": "2026-12-18",
+    "titleJa": "Bot Managementの旧Anomaly Detectionエンジンを廃止",
+    "summaryJa": "Enterprise Bot Management向けの旧Anomaly Detectionエンジンが廃止され、対象ゾーンはベースライン方式のスコアを受け取らなくなった。既存のセキュリティルールやダッシュボード、Logpushに破壊的変更はない。固定モデルを使い機械学習の自動更新がオフのゾーンでは、自動更新をオンにしないとスコアが1から2〜99の範囲へ変わる場合があり、しきい値の見直しが要る。",
+    "serviceIds": [
+      "bots"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-18-anomaly-detection-retired/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "agents-tracing-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "Agentsにエージェントトレーシングを追加",
+    "summaryJa": "エージェントの各セッションについて、モデル呼び出し、ツール実行、プロンプト、応答、消費トークンを1つのトレースで確認できるようになった。Pi、AI SDK、Flue v3や独自ハーネスの実行が対象で、内容は既定で記録される（content: falseでメタデータのみにできる）。従来Workersトレースだけで使っていた場合は、パッケージ更新とotlpバインディングの追加、observability.agents設定の削除が必要。",
+    "serviceIds": [
+      "agents"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "realtime-sip-dial-in-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "RealtimeがネイティブSIPダイヤルインに対応（ベータ）",
+    "summaryJa": "電話番号宛ての通話をSIP経由でCloudflareのネットワークへ直接つなげるようになった（ベータ）。別途SIPゲートウェイを用意せず、Realtime SFUで着信を扱ったり、RealtimeKitの会議へenable_sipを有効化して参加させたりできる。対応するSIP事業者を経由し、シグナリングや音声ミックス、WebRTC配信をCloudflareが担う。",
+    "serviceIds": [
+      "realtime"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-16-sip-dial-in/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "waf-emergency-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "WAF緊急リリース（2026-12-17）でPHP向け検知を追加",
+    "summaryJa": "PHPの情報漏えいに関する脆弱性CVE-2026-150728に対応する新規検知が、Managed RulesetとFree Rulesetの両方に追加され、アクションはBlock。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-emergency-waf-release/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "artifacts-sdk-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "Artifacts SDKと読み取りAPIを公開",
+    "summaryJa": "@cloudflare/artifacts SDKと、組み込み用のKumo製Artifacts Reactコンポーネントが使えるようになり、リポジトリブラウザーやファイルビューア、差分表示をアプリへ組み込める。あわせて参照一覧の取得（repo.listRefs()／GET /refs）、パス指定のツリー読み取り（repo.readTree()／GET /tree）、ブラウザーから直接読めるCORS対応の/contentルートが加わった。",
+    "serviceIds": [
+      "artifacts"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-artifacts-sdk/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "magic-wan-automatic-return-routing-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "Cloudflare WANサイト間でAutomatic Return Routingが利用可能に",
+    "summaryJa": "WAN接続同士のTCP・UDP通信でAutomatic Return Routing（ARR）が使えるようになった。有効にすると送信元IPがCloudflare Source IP範囲のアドレスへ変換され、応答は流れが始まったトンネルや相互接続へ戻る。戻り経路をCloudflare側に用意する必要はないが、宛先ネットワークからCloudflare Source IP範囲への経路は必要。重なるIP空間や複数接続での対称性に使える。以前からARRを使っていたアカウントは有効化にアカウントチームへの連絡が要る。",
+    "serviceIds": [
+      "magic-wan"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-arr-wan-to-wan/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "cloudflare-tunnel-pq-mldsa-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "Cloudflare TunnelでML-DSA-44証明書認証がベータ対応",
+    "summaryJa": "cloudflared 2026.12.2から、TunnelのTLS接続で耐量子計算機のML-DSA-44証明書による認証をベータで使えるようになった。全レプリカを--pq付きで起動すると有効になり、古典方式へのフォールバックなしに耐量子の鍵交換が必須になる。パッケージのダウンロードと私有CAへの信頼構築は、まだ耐量子証明書に未対応の公開WebPKIに依存する。",
+    "serviceIds": [
+      "cloudflare-tunnel"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-pq-mldsa-certificates/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "workers-metrics-page-20261216",
+    "publishedAt": "2026-12-16",
+    "titleJa": "WorkersのMetricsタブを刷新し指標とカスタムビューを拡充",
+    "summaryJa": "WorkersのMetricsタブが刷新され、起動時間、コールドスタート、ガベージコレクション時間などの実行時指標や、呼び出し種別・版数別の内訳を見られるようになった。拠点ごとのエラー率やCPU時間で問題のある拠点を絞り込める。SQL APIの任意のデータセットをグラフ化でき、パネルの配置をカスタムビューとして保存して全Workerで使い回せる。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "gateway-websocket-upgrade-filtering-20261216",
+    "publishedAt": "2026-12-16",
+    "titleJa": "GatewayでWebSocketアップグレードの絞り込みと記録に対応",
+    "summaryJa": "GatewayのHTTPポリシーでws.upgradeセレクターが使えるようになり、WebSocketへのアップグレード要求を接続確立前に許可・拒否できる。アップグレードに失敗する要求にも一致し、拒否時はブロックページへの302ではなく403が返る。アップグレードかどうかはGateway HTTPのLogpush項目とGraphQL分析でも確認できる。メッセージ内容自体は検査しない。",
+    "serviceIds": [
+      "gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-16-websocket-upgrade-filtering/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "workers-federated-credential-bindings-20261216",
+    "publishedAt": "2026-12-16",
+    "titleJa": "Workersに連携資格情報バインディングを追加（ベータ）",
+    "summaryJa": "federated_credentialsバインディングがベータで使えるようになり、AWS、Google Cloud、Anthropic、OpenAIへ、取り出し可能なトークンをWorkerコードへ渡さずに認証付きリクエストを送れる。Cloudflareが短命のOIDC JWTを発行して提供元の資格情報へ交換し、Workerにはfetch()バインディングだけが見える。その他のOIDC対応先には、getToken()で短命JWTを発行するoidc_tokensバインディングが別に用意される。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-16-federated-credential-bindings/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "cache-reserve-pricing-2027-20261216",
+    "publishedAt": "2026-12-16",
+    "titleJa": "Cache Reserveの保存料金が2027年に値上げ",
+    "summaryJa": "単体のCache Reserveの保存料金が1 GB月あたり0.015ドルから0.0185ドルへ上がる。2027-01-01以降の新規契約は最初から新料金、既存の従量契約は2027-03-15から新料金になり、契約顧客は更新まで現行料金が続く。読み取り100万回あたり0.36ドルと書き込み100万回あたり4.50ドルは変わらず、Smart Shield Advancedには影響しない。",
+    "serviceIds": [
+      "cache-reserve"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-16-cache-reserve-storage-pricing/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "workers-inbound-udp-20261216",
+    "publishedAt": "2026-12-16",
+    "titleJa": "WorkersへのUDP受信がPublic Betaに",
+    "summaryJa": "SpectrumのUDPアプリケーションのオリジンとしてWorkerを使えるようになった（Public Beta）。同じ送信元からのパケットは1つのUDPフローにまとめられ、Workerのconnect()がフローごとに呼ばれて、読み取ったパケットをDurable Objectへ振り分けて応答を返せる。互換性日付2026-12-16以降では既定で有効で、それ以前はudp_ingressフラグが要る。Spectrum EnterpriseなしではPro・BusinessでゾーンあたりUDP・TCP各1アプリ（各1ポート）まで。",
+    "serviceIds": [
+      "workers",
+      "spectrum"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-16-inbound-udp/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "durable-objects-sync-storage-spans-20261215",
+    "publishedAt": "2026-12-15",
+    "titleJa": "WorkersトレーシングでDurable Objectsの同期ストレージ呼び出しのスパンを廃止",
+    "summaryJa": "Durable ObjectsのSQLiteストレージAPIへの同期呼び出し（sql.exec()、sql.ingest()、sql.databaseSizeと同期版ctx.storage.kvの各メソッド）について、Workersトレーシングがスパンを作らなくなった。これらはほぼ0ミリ秒で終わりトレースを埋めていたためで、属性の記録も止まる。非同期呼び出しとアラームのスパンは変わらない。必要なクエリはカスタムスパンで包み、カーソルのrowsReadやrowsWrittenを属性として記録できる。",
+    "serviceIds": [
+      "workers",
+      "durable-objects"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "ai-gateway-custom-domains-rest-api-20261215",
+    "publishedAt": "2026-12-15",
+    "titleJa": "AI GatewayのカスタムドメインでREST APIを利用可能に",
+    "summaryJa": "AI Gatewayのカスタムドメイン経由でREST APIのエンドポイント（推論の実行、チャット補完、レスポンス、メッセージ）を利用できるようにした。従来カスタムドメインで使えたのは提供元ネイティブとOpenAI互換のルートだけだった。ホスト名でアカウントとゲートウェイが決まるため、URLへのアカウントIDやゲートウェイ指定ヘッダーは不要になる。",
+    "serviceIds": [
+      "ai-gateway"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-15-custom-domains-rest-api/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "basin-sql-automatic-statistics-20261215",
+    "publishedAt": "2026-12-15",
+    "titleJa": "Basin SQLに自動テーブル統計を追加",
+    "summaryJa": "Basin SQLで自動テーブル統計を有効化できるようになった。統計によりクエリプランナーが各段階の行数を見積もりやすくなり、実行計画の改善とメモリ使用量の削減が見込める。特に複数テーブルを結合するクエリで効く。有効化はSET stats.enabled = true; で行う。",
+    "serviceIds": [
+      "basin"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-15-automatic-statistics/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "waf-release-20261215",
+    "publishedAt": "2026-12-15",
+    "titleJa": "WAFリリース（2026-12-15）で新規検知とメタデータを更新",
+    "summaryJa": "Managed Rulesetに認証回避に関する新規検知がLogで追加された。あわせてFree RulesetとManaged Rulesetの既存検知2件は、説明とメタデータがEmDashの認証回避を示す名前に更新された（アクションはBlockのまま）。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-15-waf-release/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "workers-tls-key-exchange-group-20261215",
+    "publishedAt": "2026-12-15",
+    "titleJa": "Workersで接続の耐量子TLS利用を判別可能に",
+    "summaryJa": "tlsClientKeyExchangeGroupプロパティで、訪問者の接続に使われたTLS鍵交換グループをWorkerから読めるようになった。X25519MLKEM768なら耐量子のハイブリッド交換、X25519やP-256なら古典方式を示す。同じ値はRulesのフィールドとLogpushでも使える。あくまでクライアントとCloudflare間の接続の情報で、Workerが動く時点では握手が終わっているため、その接続を耐量子へ引き上げることはできない。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "browser-isolation-screen-watermarking-20261214",
+    "publishedAt": "2026-12-14",
+    "titleJa": "Browser Isolationで画面透かしが利用可能に（ベータ）",
+    "summaryJa": "Browser Isolationで、画面に利用者を識別する情報を重ねる可視の透かしをベータで使えるようになった。透かしは画面全体に敷き詰められ固定されるため、切り取ったスクリーンショットでも追跡できる。文面にはメールアドレスや時刻、ルールIDなどの変数を使え、ロゴ追加や不透明度・回転の調整もできる。透かしを読み込めない場合はページがブロックされる。印刷した紙には透かしは入らない。",
+    "serviceIds": [
+      "browser-isolation"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-14-screen-watermarking/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "browser-run-lab-webgl-20261214",
+    "publishedAt": "2026-12-14",
+    "titleJa": "Browser RunのラボセッションがWebGLに対応",
+    "summaryJa": "Browser RunがChrome 159になり、実験的なラボセッションでWebGLとWebGL2を描画できるようになった。通常セッションとQuick Actionsではwebgl／webgl2のコンテキストはnullのままで、WebGLが必要なページは表示できない。ラボではソフトウェア描画のため複雑な3Dは遅く、本番用途には向かない。利用はセッション取得時にlab=trueを指定する。",
+    "serviceIds": [
+      "browser-run"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-14-lab-webgl/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "k2-consume-read-throughput-20261214",
+    "publishedAt": "2026-12-14",
+    "titleJa": "K2のConsume遅延がさらに19%低下",
+    "summaryJa": "K2のConsumeリクエスト全体のp99遅延が19%下がった。読み取り計画の段階のp99が0.90秒から0.51秒へ43%下がったことが要因で、新しいレコードがないポーリングも対象に含まれる。滞留を消化中のサブスクリプションで効果が大きく、利用者側の変更は不要で全サブスクリプションに適用される。",
+    "serviceIds": [
+      "k2"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-14-consume-read-throughput/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "workers-ai-deepseek-v41-flash-1214-20261214",
+    "publishedAt": "2026-12-14",
+    "titleJa": "Workers AIにDeepSeek V4.1 Flash 1214が登場",
+    "summaryJa": "マルチモーダルなMoEモデルのDeepSeek V4.1 Flash 1214がWorkers AIで使えるようになった。文脈長は1,048,576トークンで、画像入力、既定でhighの推論、並列呼び出しを含む関数呼び出しに対応する。料金は1017と同じ（入力100万トークンあたり0.300ドル等）で、Workers Paidプランか前払いクレジットが要る。2026-12-28には1017へのエイリアスが自動で1214へ切り替わる。",
+    "serviceIds": [
+      "workers-ai"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/",
+    "verifiedAt": "2026-12-21"
+  },
+  {
     "id": "workers-ai-clef-2-20261211",
     "publishedAt": "2026-12-11",
     "titleJa": "Workers AIに判定モデルClef 2が登場",
