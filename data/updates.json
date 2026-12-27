@@ -1,5 +1,101 @@
 [
   {
+    "id": "workers-grpc-20261223",
+    "publishedAt": "2026-12-23",
+    "titleJa": "WorkersでgRPC APIを直接構築・運用可能に",
+    "summaryJa": "Workerのfetch()ハンドラーでgRPCのメソッドを実装できるようになり、コンテナイメージのデプロイやSpectrumの設定なしに、ネイティブgRPC（HTTP/2）でAPIを提供できる。既存のgRPCサービスへの呼び出しも可能で、4種類のメソッド型すべてに対応し、双方向ストリーミングも使える。提供にはゾーンでgRPCを有効化し、Worker側でgRPC-Webとして扱う。呼び出し側はcf.grpcWebの変換指定を使う。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "cdn-cache-origin-range-200gb-20261222",
+    "publishedAt": "2026-12-22",
+    "titleJa": "CacheのOrigin Range Requestsで200 GBまでのファイルをキャッシュ可能に（Enterprise）",
+    "summaryJa": "Enterpriseプランでは、Origin Range Requestsを使うリクエストについて、キャッシュ可能なファイルサイズの既定上限が5 GBから200 GBへ上がり、上限引き上げの依頼が不要になった。それ以外のリクエストは5 GBのまま。ファイル全体のサイズで判定され、オリジンが範囲リクエストに対応すれば必要な範囲だけを取得してキャッシュできる。Cache ReserveはOrigin Range Requestsに対応せず対象ファイルは丸ごと取得される。ゾーンに個別上限がある場合はそちらが優先される。",
+    "serviceIds": [
+      "cdn-cache"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-22-origin-range-requests-200-gb/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "durable-objects-sqlite-export-20261222",
+    "publishedAt": "2026-12-22",
+    "titleJa": "Durable ObjectsのSQLiteデータベースを書き出して調査可能に",
+    "summaryJa": "SQLite-backedなDurable Object 1件のデータベースを書き出し、手元で中身を確認できるようになった。書き出しでオブジェクトは起動せず、アプリのコードも動かないため、調査用のエンドポイントを用意する必要がない。Cloudflare CLI 1.2.0以降では過去30日以内の任意の時点の状態も書き出せる。直近の書き込みはコールドストレージ到達前だと含まれない場合があり、不完全な書き出しではincompleteの結果確認が要る。書き出しには対象WorkerへのEditor以上の権限が必要で、監査ログに残る。",
+    "serviceIds": [
+      "durable-objects"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-22-durable-objects-export/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "workers-observability-faster-queries-20261222",
+    "publishedAt": "2026-12-22",
+    "titleJa": "Cloudflare Observabilityのクエリと取り込みが高速化",
+    "summaryJa": "LogsとTracesのクエリがp99で最大2.1倍速くなり、タイムアウトは80%減った。大量トラフィックのアカウントではゾーンで絞ったトレース検索が最大13.5倍速い。テレメトリの取り込み遅延の中央値は12秒（3倍高速）になった。ダッシュボード、CLI、SQL APIのすべてに自動で適用され、利用者側の設定変更は不要。",
+    "serviceIds": [
+      "workers-observability"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-22-faster-observability-queries/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "workers-vpc-tls-connect-20261222",
+    "publishedAt": "2026-12-22",
+    "titleJa": "Workers VPC経由のconnect()がTLSに対応",
+    "summaryJa": "Workers VPC経由のconnect()でTLS接続を開けるようになった。従来VPC Networks経由は平文TCPのみで、RedisやMQTTブローカーなどTLS必須のサービスとは暗号化なしでつなぐか接続を断られるかだった。secureTransportにonを指定して使う。TCP VPC Servicesへのconnect()も可能になり、対象サービスのTLS設定（独自CAの検証やmTLSのクライアント証明書）が適用される。VPC Networksでは公開CAで検証する。TLSハンドシェイクに失敗した接続が平文へ落ちることはなく、starttls方式は未対応。",
+    "serviceIds": [
+      "workers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-22-tls-connect/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "agents-pi-111-20261222",
+    "publishedAt": "2026-12-22",
+    "titleJa": "Agents SDKがPi 1.11に対応（v0.38.0）",
+    "summaryJa": "Agents SDK v0.38.0のPiHarnessがPi 1.11で動くようになった。セッション停止時に、キューに残っていた入力がabort()の戻り値で返されるため、送り手へ戻したり再投入したりできる。コードモードではweb_fetchやweb_search、スキルツールの呼び出し対象が記録される。アップグレード時はPi関連パッケージを1.11系へ揃える必要があり、引数なしabort()の戻り値がtrueでなくなる点や、一部モデルIDが例外になる点に注意が要る。対象外モデルに設定済みのセッションはモデル変更が必要。",
+    "serviceIds": [
+      "agents"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-22-pi-harness-pi-1-11/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "warp-macos-beta-20261221",
+    "publishedAt": "2026-12-21",
+    "titleJa": "macOS版Cloudflare One ClientのBeta v2026.10.2792.1",
+    "summaryJa": "macOS版Betaが公開された。MASQUE接続の鍵交換が標準化された耐量子方式（X25519MLKEM768）へ上がり、ML-DSAサーバー証明書にも対応する。Zero Trustの地域化（リージョナリゼーション）対応、MDMのno_auth_no_internet対応、診断ページのタブ分割とアプリ内ログ収集の拡充、ログイン画面でのUSBセキュリティキー対応などが加わった。",
+    "serviceIds": [
+      "warp-client"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-21-warp-macos-beta/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "id": "warp-windows-beta-20261221",
+    "publishedAt": "2026-12-21",
+    "titleJa": "Windows版Cloudflare One ClientのBeta v2026.10.2792.1",
+    "summaryJa": "Windows版Betaが公開された。MASQUE接続の鍵交換が標準化された耐量子方式（X25519MLKEM768）へ上がり、ML-DSAサーバー証明書にも対応する。Zero Trustの地域化対応、診断ページのタブ分割とアプリ内ログ収集の拡充などが加わった。既知の問題として、大きなhostsファイルがある環境ではDNSクライアントの回帰で接続確認が失敗する場合があるとされる。",
+    "serviceIds": [
+      "warp-client"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-21-warp-windows-beta/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
     "id": "cloud-workload-security-proxy-040-20261218",
     "publishedAt": "2026-12-18",
     "titleJa": "Cloud Workload Securityプロキシ0.4.0を公開",
@@ -156,6 +252,18 @@
     "verifiedAt": "2026-12-21"
   },
   {
+    "id": "containers-default-limits-doubled-20261217",
+    "publishedAt": "2026-12-17",
+    "titleJa": "Containersの既定の単一インスタンス上限が2倍に",
+    "summaryJa": "全アカウントで、Containersのインスタンスあたり既定上限がvCPU 4→8、メモリ12 GiB→24 GiB、ディスク20 GB→40 GBへ2倍になった。上限引き上げを依頼せずに、この範囲までのカスタムインスタンスタイプを設定できる。最大のコンテナイメージサイズはディスク容量に連動するため、より大きなイメージも使えるようになる。",
+    "serviceIds": [
+      "containers"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-double-default-instance-limits/",
+    "verifiedAt": "2026-12-28"
+  },
+  {
     "id": "agents-tracing-20261217",
     "publishedAt": "2026-12-17",
     "titleJa": "Agentsにエージェントトレーシングを追加",
@@ -226,6 +334,18 @@
     "type": "public-beta",
     "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-17-pq-mldsa-certificates/",
     "verifiedAt": "2026-12-21"
+  },
+  {
+    "id": "waf-custom-response-headers-20261216",
+    "publishedAt": "2026-12-16",
+    "titleJa": "WAFのブロック応答とカスタムエラーへ応答ヘッダーを追加可能に",
+    "summaryJa": "ルールがリクエストをブロックした際の応答と、カスタムエラーの応答へ、HTTPヘッダーを付けられるようになった。対象はWAFカスタムルールとレート制限ルールのBlock用カスタム応答、およびカスタムエラールール。各ヘッダーは固定値か文字列を返す式で指定し、1ルールあたり最大30件まで、並べた順に付く。API経由で利用でき、対象機能を使えるプランが対象。",
+    "serviceIds": [
+      "waf"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-22-custom-response-headers/",
+    "verifiedAt": "2026-12-28"
   },
   {
     "id": "workers-metrics-page-20261216",
