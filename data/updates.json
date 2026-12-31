@@ -1,5 +1,29 @@
 [
   {
+    "id": "basin-sql-ip-hash-functions-20261231",
+    "publishedAt": "2026-12-31",
+    "titleJa": "Basin SQLにIPアドレスとハッシュの関数を追加",
+    "summaryJa": "Basin SQLで、文字列として保存したIPv4・IPv6アドレスを扱う関数と、64ビットの非暗号学的ハッシュXXH3を返すxxh3関数が使えるようになった。IPアドレス側は、CIDR範囲に含まれるかの判定（ip_in_cidr）、プライベートアドレスかどうかの判定（ip_is_private）、正規形への変換（ip_normalize）、バージョンの取得（ip_version）、IPv4・IPv6形式かどうかの検証（is_ipv4／is_ipv6）に対応する。リクエストログのようなネットワークデータを、文字列解析を自前で書かずに絞り込んだり集計したりできる。",
+    "serviceIds": [
+      "basin"
+    ],
+    "type": "service-update",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-31-ip-address-and-hash-functions/",
+    "verifiedAt": "2027-01-01"
+  },
+  {
+    "id": "access-post-quantum-jwt-signing-20261230",
+    "publishedAt": "2026-12-30",
+    "titleJa": "AccessのJWT署名が耐量子方式に対応（ベータ）",
+    "summaryJa": "Cloudflare Accessが、オリジンへ送るアプリケーショントークンの署名に耐量子アルゴリズムML-DSA-44を使えるようになった（ベータ）。有効化はAccessアプリケーションごとに任意で選ぶ方式で、対象アプリのトークンだけを耐量子署名へ切り替えられる。",
+    "serviceIds": [
+      "access"
+    ],
+    "type": "public-beta",
+    "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/",
+    "verifiedAt": "2027-01-01"
+  },
+  {
     "id": "workers-grpc-20261223",
     "publishedAt": "2026-12-23",
     "titleJa": "WorkersでgRPC APIを直接構築・運用可能に",
