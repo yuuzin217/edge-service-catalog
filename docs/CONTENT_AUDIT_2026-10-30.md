@@ -95,6 +95,8 @@
 | service | `images` | https://developers.cloudflare.com/images/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
 | service | `stream` | https://developers.cloudflare.com/stream/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
 | service | `realtime` | https://developers.cloudflare.com/realtime/ | 一次確認 | 機能・利用目的の短い日本語説明。公式概要へアクセス済み、表現構成の詳細比較は未完了。 |
+| update | `basin-sql-ip-hash-functions-20261231` | https://developers.cloudflare.com/changelog/post/2026-12-31-ip-address-and-hash-functions/ | 詳細対照 | IP関数6種（CIDR判定・プライベート判定・正規化・バージョン取得・IPv4／IPv6検証）と64ビット非暗号学的ハッシュxxh3、文字列として保存したアドレスが対象である点を原典本文と照合。SQLコード例は転載しない。 |
+| update | `access-post-quantum-jwt-signing-20261230` | https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/ | 詳細対照 | ベータ明記、ML-DSA-44による署名とアプリケーションごとの任意有効化を原典本文と照合。原典が短文のため要約も短い事実のみに留めた。 |
 | update | `workers-grpc-20261223` | https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/ | 詳細対照 | fetch()でのメソッド実装、コンテナやSpectrumなしでの提供、4メソッド型と双方向ストリーミング、ゾーンでの有効化とcf.grpcWeb変換を原典本文と照合。コード例は転載しない。 |
 | update | `cdn-cache-origin-range-200gb-20261222` | https://developers.cloudflare.com/changelog/post/2026-12-22-origin-range-requests-200-gb/ | 詳細対照 | Enterprise対象、上限5 GBから200 GBへの変更と対象外リクエストの扱い、全体サイズでの判定、Cache Reserve非対応、個別上限の優先を原典本文と照合。設定例は転載しない。 |
 | update | `durable-objects-sqlite-export-20261222` | https://developers.cloudflare.com/changelog/post/2026-12-22-durable-objects-export/ | 詳細対照 | オブジェクトを起動しない書き出し、過去30日の時点指定、直近書き込みが欠ける場合とincomplete確認、Editor権限と監査ログを原典本文と照合。コマンド例は転載しない。 |
